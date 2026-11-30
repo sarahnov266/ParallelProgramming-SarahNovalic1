@@ -1,0 +1,96 @@
+IT 2004 - Parallel Programming
+Lab 09 - BabelStream Benchmark
+
+HARDWARE AND ENVIRONMENT
+
+CPU: AMD Ryzen 5 5625U with Radeon Graphics
+Available CPU threads: 12
+GPU: AMD Radeon Graphics (gfx90c)
+Operating system: Ubuntu 24.04.4 LTS (WSL2) and Windows 11
+Compiler: G++ 13.3.0
+OpenMP version: 4.5
+OpenCL driver: 3584.0
+Data type: double
+
+--------------------------------------------------
+1. OPENMP CPU TEST - BABELSTREAM 5.0
+--------------------------------------------------
+
+Command:
+OMP_NUM_THREADS=12 /tmp/babelstream_omp -s 10000000 -n 20
+
+Array size: 10,000,000
+Iterations: 20
+Total size: 240 MB
+
+Function       Bandwidth (MB/s)
+Copy           11035.754
+Mul            10705.364
+Add            12200.104
+Triad          12220.960
+Dot            18902.236
+
+The benchmark completed without validation errors.
+
+--------------------------------------------------
+2. OPENCL GPU TEST - BABELSTREAM 3.4
+--------------------------------------------------
+
+Command:
+.\babelstream_course_ocl.exe -s 10000000 -n 20
+
+Array size: 10,000,000
+Iterations: 20
+Total size: 240 MB
+GPU device: gfx90c
+
+Function       Bandwidth (MB/s)
+Copy           17734.820
+Mul            17983.590
+Add            18793.901
+Triad          18911.486
+Dot            21817.686
+
+The benchmark completed without validation errors.
+
+--------------------------------------------------
+3. ADDITIONAL CPU AND GPU COMPARISON - BABELSTREAM 3.4
+--------------------------------------------------
+
+Configuration:
+Array size: 10,000,000 elements
+Iterations: 20
+Precision: double
+Total data size: 240 MB
+
+OpenMP CPU results (MB/s):
+Copy: 11391.120
+Mul: 10741.270
+Add: 12460.058
+Triad: 12628.365
+Dot: 19406.649
+
+OpenCL GPU results (MB/s):
+Copy: 17775.803
+Mul: 17686.985
+Add: 18742.679
+Triad: 18694.355
+Dot: 21830.784
+
+Validation note:
+The additional OpenMP test reported a small validation difference on sum:
+
+Error: 3.56913e-08
+Computed sum: 8140.25631484072
+Expected sum: 8140.25631480503
+
+--------------------------------------------------
+4. ENVIRONMENT NOTES
+--------------------------------------------------
+
+The OpenMP CPU test was performed in Ubuntu under WSL2.
+The OpenCL GPU test was performed directly on Windows because
+WSL2 could not detect an OpenCL platform.
+
+The CPU and GPU tests were therefore performed in different
+environments.
