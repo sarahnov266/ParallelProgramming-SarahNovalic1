@@ -119,3 +119,39 @@ During this lab, I successfully tested BabelStream with OpenMP on my CPU and Ope
 In the additional comparison, the GPU had higher bandwidth in all five operations.
 
 I also learned that software and drivers can affect where a program can be run.
+
+## 9. GPU Usage in AI and Gaming
+
+GPUs are used in both artificial intelligence (AI) and gaming because they can perform many calculations in parallel. However, the type of work they perform is different.
+
+### GPUs in Artificial Intelligence
+
+In AI, GPUs are mainly used to train and run machine learning models. They perform large numbers of mathematical operations, especially matrix multiplications. These operations are important when training neural networks and generating responses with large language models.
+
+GPU memory (VRAM) is also important because it stores model parameters and other data needed during processing. More VRAM makes it possible to run larger AI models.
+
+### GPUs in Gaming
+
+In gaming, GPUs are used to render images and create the graphics we see on the screen. They process textures, lighting, shadows, visual effects and 3D objects. Modern GPUs also support ray tracing and AI-based technologies such as image upscaling.
+
+### Similarities and Differences
+
+Both AI and gaming use GPUs because they benefit from parallel processing and high computational performance.
+
+The main difference is their purpose. AI workloads focus on mathematical calculations, processing large amounts of data and running neural networks. Gaming workloads focus on rendering images, maintaining high frame rates and providing smooth visual experiences.
+
+Both applications benefit from powerful GPUs and fast memory, but AI often requires large amounts of VRAM to store models, while gaming performance is strongly influenced by graphics processing power and frame rate.
+
+### Ollama Model and GPU Requirements
+
+For this example, I selected **Qwen2.5:7b**, an AI language model available on Ollama. The model download size is approximately 4.7 GB. It can be used for text generation, answering questions, coding and other language tasks.
+
+My computer has an AMD Ryzen 5 5625U processor with integrated AMD Radeon Graphics (gfx90c). I do not have a dedicated graphics card with its own VRAM. The integrated GPU shares system memory, so it does not have the same dedicated memory capacity and performance as a powerful discrete GPU.
+
+As an example of a dedicated graphics card, the **NVIDIA GeForce RTX 5090** has 32 GB of GDDR7 VRAM. This is more than enough memory to run the Qwen2.5:7b model, including space for additional processing requirements. Its powerful GPU architecture also makes it suitable for AI workloads.
+
+Therefore, the RTX 5090 would be able to run this model using GPU acceleration, while my integrated GPU is much more limited. The model could potentially run on my computer using the CPU, depending on available system memory, but GPU acceleration would depend on software and hardware support.
+
+**References:**
+- Ollama – Qwen2.5: https://ollama.com/library/qwen2.5
+- NVIDIA – GeForce RTX 5090: https://www.nvidia.com/en-us/geforce/graphics-cards/50-series/rtx-5090/
