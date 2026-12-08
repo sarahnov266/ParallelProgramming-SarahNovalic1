@@ -1,3 +1,4 @@
+
 # Lab 10 – GPU Programming Models
 
 ## 1. Introduction
@@ -9,13 +10,9 @@ In this lab, I worked with four different programming models:
 - CUDA
 - OpenCL
 
-The goal was to compile and run the examples, check how they work, and compare these programming models.
-
-I also checked if my computer could use the GPU for these programs.
+The goal was to compile and run the examples, compare the results, and check if my computer could use the GPU for these programs.
 
 ## 2. My Computer and Software
-
-These are the hardware and software specifications of my computer:
 
 | Component | Specification |
 |---|---|
@@ -32,35 +29,16 @@ My computer has an integrated AMD GPU. It does not have an NVIDIA GPU.
 
 ## 3. OpenMP
 
-First, I tested the OpenMP examples.
+First, I tested the OpenMP examples. I compiled both programs using GCC with the `-fopenmp` option.
 
-I compiled and ran these two programs:
+Both programs ran successfully on the CPU.
 
-- StreamTriad_par1.c
-- StreamTriad_par2.c
-
-Both programs compiled and ran successfully.
-
-The results were:
-
-| Program | Average runtime |
+| Program | Execution time |
 |---|---:|
 | StreamTriad_par1 | 0.049261 seconds |
 | StreamTriad_par2 | 0.053609 seconds |
 
-After that, I checked if the programs could run on the GPU.
-
-I used the command `OMP_TARGET_OFFLOAD=MANDATORY` for both programs.
-
-Both programs showed this message:
-
-`OMP_TARGET_OFFLOAD is set to MANDATORY, but only the host device is available`
-
-This means that only the CPU was available. The GPU could not be used for OpenMP offloading in my WSL2 environment.
-
-I also checked if the required GPU plugins were available, but GCC could not find them.
-
-### Screenshots
+I also tried to run the programs on the GPU, but GPU offloading was not available in my WSL2 environment. Only the host CPU device was available.
 
 ![OpenMP par1 result](screenshots/omp_par1_result.png)
 
@@ -68,21 +46,11 @@ I also checked if the required GPU plugins were available, but GCC could not fin
 
 ## 4. OpenACC
 
-Next, I tested the OpenACC examples.
+Next, I tested the OpenACC examples. I compiled the programs using GCC with the `-fopenacc` option.
 
-All seven programs compiled and ran successfully:
+All seven programs compiled and ran successfully on the CPU.
 
-- StreamTriad_par1
-- StreamTriad_par2
-- StreamTriad_par3
-- StreamTriad_par4
-- StreamTriad_kern1
-- StreamTriad_kern2
-- StreamTriad_kern3
-
-The results were:
-
-| Program | Average runtime |
+| Program | Execution time |
 |---|---:|
 | StreamTriad_par1 | 0.046139 seconds |
 | StreamTriad_par2 | 0.052972 seconds |
@@ -92,78 +60,54 @@ The results were:
 | StreamTriad_kern2 | 0.046398 seconds |
 | StreamTriad_kern3 | 0.047270 seconds |
 
-I also tried to select NVIDIA and Radeon devices, but both were reported as unsupported.
+I also tried to select an NVIDIA and AMD GPU, but neither device type was supported. Therefore, I could not test OpenACC GPU execution.
 
-The programs ran successfully, but I could not confirm that they used the GPU. Because of this, I cannot say that these results came from GPU execution.
-
-### Screenshot
-
-![OpenACC execution results](screenshots/openacc_execution_results.png)
+![OpenACC results](screenshots/openacc_execution_results.png)
 
 ## 5. CUDA
 
-I tried to check the CUDA examples, but I could not compile or run them.
+I could not compile or run the CUDA examples because CUDA requires an NVIDIA GPU and the CUDA toolkit.
 
-The reason is that the `nvcc` command was not available on my computer. The `nvidia-smi` command was also not available.
+My computer has an integrated AMD GPU, and `nvcc` and `nvidia-smi` were not available in my environment.
 
-My computer has an AMD Radeon GPU, not an NVIDIA GPU.
-
-CUDA is made for NVIDIA GPUs, so I could not test it in my current environment.
-
-### Screenshot
-
-![CUDA unavailable](screenshots/cuda_not_available.png)
+![CUDA not available](screenshots/cuda_not_available.png)
 
 ## 6. OpenCL
 
-For OpenCL, I installed the required development libraries and headers.
+I installed the OpenCL libraries and headers and successfully compiled the example.
 
-I was able to compile the examples successfully. However, when I tried to run the StreamTriad program, I got this error:
+However, when I tried to run it, no OpenCL platform was found. The `clinfo` command also reported zero available platforms.
 
-`EZCL_DEVTYPE_INIT: Error with clGetDeviceIDs call`
+This means that OpenCL could not access a GPU or another supported device in my WSL2 environment.
 
-I also used the `clinfo` command. It showed:
+![OpenCL result](screenshots/opencl_no_platform.png)
 
-`Number of platforms 0`
+## 7. Comparison and Portability
 
-This means that OpenCL could not find any available platform or device.
+During this lab, I noticed that the programming models have different requirements.
 
-So, the program compiled, but I could not run it because there was no working OpenCL platform in my environment.
+- **OpenMP** was the easiest to test because it worked directly on my CPU.
+- **OpenACC** programs compiled and ran on the CPU, but GPU execution was not available.
+- **CUDA** could not be tested because I do not have an NVIDIA GPU.
+- **OpenCL** compiled, but no available platform was found.
 
-### Screenshot
+OpenMP and OpenACC were useful for testing parallel programming on my CPU. CUDA and OpenCL required additional GPU support that was not available in my environment.
 
-![OpenCL platform unavailable](screenshots/opencl_no_platform.png)
+## 8. Conclusion
 
-## 7. Comparison of the Four Models
+This lab helped me understand the differences between OpenMP, OpenACC, CUDA, and OpenCL.
 
-| Model | How it works | My result |
-|---|---|---|
-| OpenMP | Uses simple directives to make programs run in parallel | Programs ran on CPU, but GPU was not available |
-| OpenACC | Uses directives to make GPU programming easier | Programs compiled and ran, but GPU use was not confirmed |
-| CUDA | Used for programming NVIDIA GPUs | I could not test it because I did not have the required NVIDIA tools and GPU |
-| OpenCL | Can be used with different types of processors and GPUs | Programs compiled, but no OpenCL platform was found |
+I was able to run the OpenMP and OpenACC examples on my CPU. However, I could not test GPU execution because of the hardware and WSL2 limitations.
 
-## 8. Portability
+I also learned that having a GPU does not always mean that every GPU programming model will work. The required drivers, libraries, and hardware support are also important.
 
-Portability means that a program can work on different computers and hardware.
+## 9. GPU Architecture Evolution (Bonus)
 
-OpenMP and OpenACC use directives. This makes it easier to add parallel programming to existing code. They can work with different hardware if the compiler and the required software support it.
+GPUs were originally designed mainly for graphics and games. Over time, they became more powerful and started being used for scientific calculations and artificial intelligence.
 
-CUDA is mainly used with NVIDIA GPUs. This makes it a good choice for NVIDIA systems, but it is not as easy to use on other GPU brands.
+Technologies like CUDA and OpenCL made it possible to use GPUs for more than graphics.
 
-OpenCL is an open standard. It can work with different types of hardware, such as CPUs and GPUs. However, the computer still needs the correct drivers and OpenCL support.
+Modern GPUs have more processing units, faster memory, and special hardware for AI tasks. Companies like NVIDIA, AMD, and Intel continue to develop new GPU architectures.
 
-From this lab, I learned that a program can compile successfully but still cannot run on a GPU. The hardware, compiler, drivers, and runtime support are all important.
+Today, GPUs are important for graphics, research, machine learning, and large data processing.
 
-## 9. Conclusion
-
-In this lab, I tested four different programming models: OpenMP, OpenACC, CUDA, and OpenCL.
-
-I was able to compile and run the OpenMP and OpenACC examples. However, GPU execution was not available or could not be confirmed in my environment.
-
-I could not test CUDA because I did not have an NVIDIA GPU or the CUDA compiler.
-
-The OpenCL examples compiled successfully, but the program could not find an available OpenCL platform.
-
-The main thing I learned is that GPU programming depends not only on the code, but also on the hardware and software support. Even when a program compiles, this does not always mean that it can run on a GPU.
-EOF
